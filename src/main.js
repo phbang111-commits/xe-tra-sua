@@ -89,6 +89,7 @@ function renderShell() {
           </div>
         </a>
         <nav class="nav-links">
+          <a href="#cau-chuyen">Về Trò Chuyện Cũ</a>
           <a href="#thuc-don">Thực đơn</a>
           <a href="#thong-tin">Vị trí xe trà</a>
           <a href="#danh-gia">Đánh giá</a>
@@ -107,13 +108,13 @@ function renderShell() {
               <span class="status-dot"></span>
               <span>Đang tải dữ liệu thực đơn...</span>
             </div>
-            <h1>Ly trà sữa <span>nhà làm</span> thơm ngon ngay góc phố</h1>
+            <h1>Ly trà sữa <span>nhà làm</span>, giữ trọn những <span>Trò Chuyện Cũ</span></h1>
             <p class="hero-desc">
               Ủ trà mới mỗi sáng, nấu trân châu đường đen dẻo mềm từng mẻ nhỏ và dùng trái cây tươi trong ngày. Đặt nhanh online, ghé xe lấy liền không cần đợi!
             </p>
             <div class="hero-actions">
               <a href="#thuc-don" class="btn-primary">Xem thực đơn &amp; Đặt ngay</a>
-              <a href="#thong-tin" class="btn-secondary">Xem giờ mở cửa</a>
+              <a href="#cau-chuyen" class="btn-secondary">Câu chuyện &amp; Quy trình</a>
             </div>
             <div class="hero-stats">
               <div class="stat"><strong>10+ món</strong><span>Trà sữa &amp; Trà trái cây</span></div>
@@ -123,13 +124,63 @@ function renderShell() {
           </div>
 
           <div class="hero-media">
-            <img src="/assets/hero-cart.jpg" alt="Xe bán trà và trà sữa Cô Bảy" class="hero-card-img" />
+            <img src="/assets/hero-cart.jpg" alt="Xe bán trà và trà sữa Trò Chuyện Cũ" class="hero-card-img" />
             <div class="hero-floating">
               <span style="font-size:1.5rem">⭐</span>
               <div>
                 <strong>4.9 / 5.0 Đánh giá</strong>
                 <span>Trân châu đường đen &amp; Trà đào bán chạy nhất</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cau-chuyen" class="section story-section">
+        <div class="container">
+          <div class="story-top">
+            <div class="story-text">
+              <span class="story-eyebrow">Thương hiệu cá nhân • Xe trà sữa đường phố</span>
+              <h2 class="section-title">${SHOP_INFO.storyTitle}</h2>
+              ${SHOP_INFO.storyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+            </div>
+            <div class="story-quote-card">
+              <blockquote>${SHOP_INFO.founderQuote}</blockquote>
+              <div class="story-quote-author">— Góc xe trà ${SHOP_INFO.name} • Pha chế thủ công mỗi ngày</div>
+            </div>
+          </div>
+
+          <div class="story-subblock">
+            <h3 class="subblock-title">🌿 Nguyên liệu tuyển chọn mỗi sáng</h3>
+            <div class="ingredients-grid">
+              ${SHOP_INFO.ingredients
+                .map(
+                  (ing) => `
+                <article class="ingredient-card">
+                  <div class="ingredient-icon">${ing.icon}</div>
+                  <h4>${ing.title}</h4>
+                  <p>${ing.desc}</p>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="story-subblock">
+            <h3 class="subblock-title">🫖 Quy trình pha chế 4 bước chuẩn vị</h3>
+            <div class="process-grid">
+              ${SHOP_INFO.processSteps
+                .map(
+                  (ps) => `
+                <article class="process-card">
+                  <span class="process-step">Bước ${ps.step}</span>
+                  <h4>${ps.title}</h4>
+                  <p>${ps.desc}</p>
+                </article>
+              `
+                )
+                .join('')}
             </div>
           </div>
         </div>
@@ -164,7 +215,7 @@ function renderShell() {
         <div class="container">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Ghé xe trà của Cô Bảy</h2>
+              <h2 class="section-title">Ghé xe trà ${SHOP_INFO.name}</h2>
               <p class="section-sub">Đặt trước trên web, chạy ngang ghé lấy trong 30 giây hoặc gọi ship quanh khu vực.</p>
             </div>
           </div>
@@ -567,7 +618,7 @@ function bindEvents() {
     state.reviews = [newRev, ...state.reviews];
     renderReviews();
     e.target.reset();
-    showToast('Cảm ơn bạn đã gửi đánh giá cho Xe Trà Sữa Cô Bảy!');
+    showToast(`Cảm ơn bạn đã gửi đánh giá cho ${SHOP_INFO.name}!`);
   });
 }
 

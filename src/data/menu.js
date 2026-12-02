@@ -1,11 +1,62 @@
 export const SHOP_INFO = {
-  name: 'Trà Sữa Cô Bảy',
-  tagline: 'Xe Trà & Trà Sữa Đường Phố Nhà Làm',
+  name: 'Trò Chuyện Cũ',
+  tagline: 'Xe Trà Sữa Ký Ức & Nhà Làm',
+  founderQuote:
+    '“Một xe trà nhỏ dưới ánh đèn vàng, hai ly trà sữa mát lạnh và những câu chuyện cũ kể mãi chẳng hết.”',
+  storyTitle: 'Câu chuyện của xe trà sữa Trò Chuyện Cũ',
+  storyParagraphs: [
+    'Trò Chuyện Cũ bắt đầu từ niềm yêu thích rất giản dị: cảm giác dừng chân bên một góc phố quen sau giờ học, giờ làm, cầm trên tay ly trà sữa thơm đậm vị trà và trò chuyện rôm rả cùng người thương hay bạn cũ.',
+    'Không chạy theo công thức công nghiệp, mỗi ly nước tại Trò Chuyện Cũ đều được tự tay chọn lá trà, nấu trân châu từng mẻ nhỏ và căn chỉnh độ ngọt dịu nhẹ để bạn uống một lần là nhớ mãi hương vị mộc mạc, tử tế.'
+  ],
+  ingredients: [
+    {
+      icon: '🍃',
+      title: 'Lá trà ủ mới mỗi sáng',
+      desc: 'Hồng trà, Ô long nướng và trà Thái xanh nguyên lá tuyển chọn, ủ tươi mỗi ngày — tuyệt đối không dùng bột pha sẵn.'
+    },
+    {
+      icon: '🍯',
+      title: 'Trân châu đường đen thủ công',
+      desc: 'Nấu chậm suốt 60 phút với đường đen mật mía để hạt trân châu luôn bóng mượt, dẻo mềm và dậy mùi caramel tự nhiên.'
+    },
+    {
+      icon: '🥛',
+      title: 'Sữa tươi & Kem béo dịu nhẹ',
+      desc: 'Tỷ lệ pha cân bằng giữa vị chát nhẹ của trà và độ béo mịn của sữa, thơm ngon mà không gây ngấy.'
+    },
+    {
+      icon: '🍑',
+      title: 'Trái cây tươi trong ngày',
+      desc: 'Đào miếng giòn ngọt, cam vàng, sả đập dập và mứt dâu tằm Đà Lạt rim nhà làm — mát lành chuẩn vị tự nhiên.'
+    }
+  ],
+  processSteps: [
+    {
+      step: '01',
+      title: 'Ủ trà chuẩn nhiệt độ',
+      desc: 'Mỗi dòng trà được ủ ở nhiệt độ nước và thời gian riêng để chiết xuất trọn vẹn hương thơm, giữ hậu vị thanh ngọt.'
+    },
+    {
+      step: '02',
+      title: 'Nấu topping từng mẻ nhỏ',
+      desc: 'Trân châu và thạch chỉ nấu đủ dùng trong 3–4 giờ để luôn giữ độ dẻo giòn ngon nhất, không dùng lại qua ngày.'
+    },
+    {
+      step: '03',
+      title: 'Lắc tay theo đúng gu bạn',
+      desc: 'Pha chế liền tay khi khách gọi, tùy chỉnh chuẩn mức đường – mức đá và lắc mạnh để lớp trà sữa hòa quyện sánh mịn.'
+    },
+    {
+      step: '04',
+      title: 'Trao ly trà & Giữ câu chuyện',
+      desc: 'Đóng nắp cẩn thận, gửi trao tận tay cùng một lời hỏi thăm thân quen để buổi chiều của bạn thêm dịu dàng.'
+    }
+  ],
   openHours: '09:00 – 22:00 (Mỗi ngày)',
-  address: 'Góc ngã tư Nguyễn Trãi – Q.5, TP.HCM (Xe đẩy gỗ đèn vàng)',
+  address: 'Góc ngã tư Nguyễn Trãi – Q.5, TP.HCM (Xe đẩy gỗ đèn vàng Trò Chuyện Cũ)',
   phone: '0909 777 888',
   zalo: 'https://zalo.me/0909777888',
-  promoBanner: 'Ưu đãi xe trà: Mua 3 ly bất kỳ tặng 1 phần Trân châu đường đen!'
+  promoBanner: 'Trò Chuyện Cũ • Ưu đãi xe trà: Mua 3 ly bất kỳ tặng 1 phần Trân châu đường đen!'
 };
 
 export const CATEGORIES = [
