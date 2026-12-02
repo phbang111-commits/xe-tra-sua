@@ -8,7 +8,6 @@ import {
   TOPPINGS
 } from './data/menu.js';
 import {
-  isFirebaseConfigured,
   fetchMenuItems,
   createOrder,
   fetchReviews,
@@ -104,10 +103,6 @@ function renderShell() {
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div id="db-status" class="status-pill">
-              <span class="status-dot"></span>
-              <span>Đang tải dữ liệu thực đơn...</span>
-            </div>
             <h1>Ly trà sữa <span>nhà làm</span>, giữ trọn những <span>Trò Chuyện Cũ</span></h1>
             <p class="hero-desc">
               Ủ trà mới mỗi sáng, nấu trân châu đường đen dẻo mềm từng mẻ nhỏ và dùng trái cây tươi trong ngày. Đặt nhanh online, ghé xe lấy liền không cần đợi!
@@ -604,8 +599,7 @@ function bindEvents() {
     btn.disabled = false;
     btn.textContent = 'Đặt hàng ngay';
 
-    const savedAt = result.source === 'firebase' ? 'Firebase Firestore' : 'Local Demo';
-    showToast(`Đặt hàng thành công! Mã đơn #${result.id} (${savedAt})`);
+    showToast(`Đặt hàng thành công! Mã đơn #${result.id}`);
   });
 
   document.getElementById('review-form').addEventListener('submit', async (e) => {
@@ -630,16 +624,6 @@ async function init() {
   state.menu = items;
   state.dataSource = source;
   state.reviews = await fetchReviews();
-
-  const statusEl = document.getElementById('db-status');
-  statusEl.innerHTML =
-    source === 'firebase'
-      ? '<span class="status-dot"></span><span>Đang kết nối Firebase Firestore (Miễn phí)</span>'
-      : `<span class="status-dot" style="background:#d97706"></span><span>${
-          isFirebaseConfigured
-            ? 'Đang dùng dữ liệu dự phòng Local'
-            : 'Chế độ chạy thử Local • Sẵn sàng nối Firebase'
-        }</span>`;
 
   renderMenu();
   renderReviews();
