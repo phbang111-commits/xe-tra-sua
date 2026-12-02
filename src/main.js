@@ -90,8 +90,8 @@ function renderShell() {
         </a>
         <nav class="nav-links">
           <a href="#cau-chuyen">Về Trò Chuyện Cũ</a>
-          <a href="#thuc-don">Thực đơn</a>
           <a href="#thong-tin">Vị trí xe trà</a>
+          <a href="#thuc-don">Thực đơn</a>
           <a href="#danh-gia">Đánh giá</a>
         </nav>
         <button id="open-cart-btn" class="cart-btn" type="button">
@@ -186,32 +186,7 @@ function renderShell() {
         </div>
       </section>
 
-      <section id="thuc-don" class="section">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">Thực đơn phổ biến mỗi ngày</h2>
-              <p class="section-sub">Bấm vào từng món để chọn Size M/L, mức đường, mức đá và topping yêu thích.</p>
-            </div>
-          </div>
-
-          <div class="menu-controls">
-            <div id="filter-tabs" class="filter-tabs">
-              ${CATEGORIES.map(
-                (c) =>
-                  `<button class="filter-btn ${c.id === 'all' ? 'active' : ''}" data-cat="${c.id}" type="button">${c.label}</button>`
-              ).join('')}
-            </div>
-            <div class="search-box">
-              <input id="search-input" type="search" placeholder="Tìm trà sữa, trà đào, thái xanh..." />
-            </div>
-          </div>
-
-          <div id="menu-grid" class="menu-grid"></div>
-        </div>
-      </section>
-
-      <section id="thong-tin" class="section info-section">
+      <section id="thong-tin" class="section">
         <div class="container">
           <div class="section-header">
             <div>
@@ -233,6 +208,31 @@ function renderShell() {
               <p><strong>${SHOP_INFO.phone}</strong> — Freeship đơn từ 3 ly trong bán kính 2km.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="thuc-don" class="section info-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Thực đơn phổ biến mỗi ngày</h2>
+              <p class="section-sub">Bấm vào từng món để chọn Size M/L, mức đường, mức đá và topping yêu thích.</p>
+            </div>
+          </div>
+
+          <div class="menu-controls">
+            <div id="filter-tabs" class="filter-tabs">
+              ${CATEGORIES.map(
+                (c) =>
+                  `<button class="filter-btn ${c.id === 'all' ? 'active' : ''}" data-cat="${c.id}" type="button">${c.label}</button>`
+              ).join('')}
+            </div>
+            <div class="search-box">
+              <input id="search-input" type="search" placeholder="Tìm trà sữa, trà đào, thái xanh..." />
+            </div>
+          </div>
+
+          <div id="menu-grid" class="menu-grid"></div>
         </div>
       </section>
 
