@@ -1,210 +1,584 @@
-export const SHOP_INFO = {
-  name: 'Trò Chuyện Cũ',
-  tagline: 'Xe Trà Sữa Ký Ức & Nhà Làm',
-  founderQuote:
-    '“Một xe trà nhỏ dưới ánh đèn vàng, hai ly trà sữa mát lạnh và những câu chuyện cũ kể mãi chẳng hết.”',
-  storyTitle: 'Câu chuyện của xe trà sữa Trò Chuyện Cũ',
-  storyParagraphs: [
-    'Trò Chuyện Cũ bắt đầu từ niềm yêu thích rất giản dị: cảm giác dừng chân bên một góc phố quen sau giờ học, giờ làm, cầm trên tay ly trà sữa thơm đậm vị trà và trò chuyện rôm rả cùng người thương hay bạn cũ.',
-    'Không chạy theo công thức công nghiệp, mỗi ly nước tại Trò Chuyện Cũ đều được tự tay chọn lá trà, nấu trân châu từng mẻ nhỏ và căn chỉnh độ ngọt dịu nhẹ để bạn uống một lần là nhớ mãi hương vị mộc mạc, tử tế.'
-  ],
-  ingredients: [
-    {
-      icon: '🍃',
-      title: 'Lá trà ủ mới mỗi sáng',
-      desc: 'Hồng trà, Ô long nướng và trà Thái xanh nguyên lá tuyển chọn, ủ tươi mỗi ngày — tuyệt đối không dùng bột pha sẵn.'
-    },
-    {
-      icon: '🍯',
-      title: 'Trân châu đường đen thủ công',
-      desc: 'Nấu chậm suốt 60 phút với đường đen mật mía để hạt trân châu luôn bóng mượt, dẻo mềm và dậy mùi caramel tự nhiên.'
-    },
-    {
-      icon: '🥛',
-      title: 'Sữa tươi & Kem béo dịu nhẹ',
-      desc: 'Tỷ lệ pha cân bằng giữa vị chát nhẹ của trà và độ béo mịn của sữa, thơm ngon mà không gây ngấy.'
-    },
-    {
-      icon: '🍑',
-      title: 'Trái cây tươi trong ngày',
-      desc: 'Đào miếng giòn ngọt, cam vàng, sả đập dập và mứt dâu tằm Đà Lạt rim nhà làm — mát lành chuẩn vị tự nhiên.'
-    }
-  ],
-  processSteps: [
-    {
-      step: '01',
-      title: 'Ủ trà chuẩn nhiệt độ',
-      desc: 'Mỗi dòng trà được ủ ở nhiệt độ nước và thời gian riêng để chiết xuất trọn vẹn hương thơm, giữ hậu vị thanh ngọt.'
-    },
-    {
-      step: '02',
-      title: 'Nấu topping từng mẻ nhỏ',
-      desc: 'Trân châu và thạch chỉ nấu đủ dùng trong 3–4 giờ để luôn giữ độ dẻo giòn ngon nhất, không dùng lại qua ngày.'
-    },
-    {
-      step: '03',
-      title: 'Lắc tay theo đúng gu bạn',
-      desc: 'Pha chế liền tay khi khách gọi, tùy chỉnh chuẩn mức đường – mức đá và lắc mạnh để lớp trà sữa hòa quyện sánh mịn.'
-    },
-    {
-      step: '04',
-      title: 'Trao ly trà & Giữ câu chuyện',
-      desc: 'Đóng nắp cẩn thận, gửi trao tận tay cùng một lời hỏi thăm thân quen để buổi chiều của bạn thêm dịu dàng.'
-    }
-  ],
-  openHours: '09:00 – 22:00 (Mỗi ngày)',
-  address: 'Góc ngã tư Nguyễn Trãi – Q.5, TP.HCM (Xe đẩy gỗ đèn vàng Trò Chuyện Cũ)',
-  phone: '0909 777 888',
-  zalo: 'https://zalo.me/0909777888',
-  promoBanner: 'Trò Chuyện Cũ • Ưu đãi xe trà: Mua 3 ly bất kỳ tặng 1 phần Trân châu đường đen!'
+// ============================================================
+// THỰC ĐƠN CHÍNH THỨC CỦA TIỆM NHÀ SÓC
+// Nguồn dữ liệu: Ảnh menu thật của tiệm Nhà Sóc (đã cập nhật
+// các mức giá viết tay và bỏ các món đã gạch trên menu).
+// ============================================================
+
+export const MENU_CATEGORIES = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'tra-trai-cay', label: 'Trà trái cây tươi' },
+  { id: 'tra-sua', label: 'Trà sữa' },
+  { id: 'matcha', label: 'Matcha' },
+  { id: 'hong-tra', label: 'Hồng trà' },
+  { id: 'soda', label: 'Soda' },
+  { id: 'sua-chua', label: 'Sữa chua' },
+  { id: 'topping', label: 'Topping' }
+];
+
+export const ORDER_OPTIONS = {
+  sugarLevels: ['100% đường', '70% đường', '50% đường', '30% đường', 'Không đường'],
+  iceLevels: ['Đá bình thường', 'Ít đá', 'Đá riêng']
 };
 
-export const CATEGORIES = [
-  { id: 'all', label: 'Tất cả món' },
-  { id: 'best-seller', label: 'Bán chạy nhất' },
-  { id: 'tra-sua', label: 'Trà Sữa' },
-  { id: 'tra-trai-cay', label: 'Trà Trái Cây' }
+// Danh sách Topping chính thức từ ảnh menu Nhà Sóc
+export const TOPPING_OPTIONS = [
+  { id: 'top-tran-chau', name: 'Trân châu', price: 5000, unit: '' },
+  { id: 'top-tran-chau-khong-lo', name: 'Trân châu khổng lồ', price: 7000, unit: '' },
+  { id: 'top-tran-chau-trang', name: 'Trân châu trắng', price: 5000, unit: '' },
+  { id: 'top-tran-chau-hoang-kim', name: 'Trân châu hoàng kim', price: 5000, unit: '' },
+  { id: 'top-pho-mai-vien', name: 'Phô mai viên', price: 5000, unit: '/ 3 viên' },
+  { id: 'top-khuc-bach-trang', name: 'Khúc bạch trắng', price: 10000, unit: '/ 3 viên' },
+  { id: 'top-khuc-bach-pho-mai', name: 'Khúc bạch phô mai tươi', price: 10000, unit: '/ 3 viên' },
+  { id: 'top-pudding-trung', name: 'Pudding trứng', price: 7000, unit: '/ 3 viên' },
+  { id: 'top-pudding-socola', name: 'Pudding socola', price: 7000, unit: '/ 3 viên' },
+  { id: 'top-cu-nang', name: 'Củ năng', price: 7000, unit: '' },
+  { id: 'top-rau-cau-ca-phe', name: 'Rau câu cà phê', price: 5000, unit: '' },
+  { id: 'top-kem-cheese', name: 'Kem cheese', price: 10000, unit: '' },
+  { id: 'top-kem-trung', name: 'Kem trứng', price: 10000, unit: '' },
+  { id: 'top-kem-muoi', name: 'Kem muối', price: 7000, unit: '' },
+  { id: 'top-trai-cay-them', name: 'Trái cây thêm', price: 7000, unit: '' }
 ];
 
-export const SIZES = [
-  { id: 'M', label: 'Size M (500ml)', extraPrice: 0 },
-  { id: 'L', label: 'Size L (700ml)', extraPrice: 6000 }
-];
-
-export const SUGAR_LEVELS = ['100% (Chuẩn)', '70% (Ít ngọt)', '50% (Vừa)', '30% (Nhẹ)', '0% (Không đường)'];
-export const ICE_LEVELS = ['100% (Bình thường)', '70% (Ít đá)', '50% (Vừa)', 'Đá riêng'];
-
-export const TOPPINGS = [
-  { id: 'tran-chau-den', name: 'Trân châu đường đen', price: 5000 },
-  { id: 'tran-chau-trang', name: 'Trân châu trắng 3Q', price: 6000 },
-  { id: 'thach-pho-mai', name: 'Thạch phô mai tươi (4 viên)', price: 7000 },
-  { id: 'banh-flan', name: 'Bánh flan trứng gà', price: 8000 },
-  { id: 'kem-cheese', name: 'Lớp kem cheese mặn', price: 8000 }
-];
-
-export const DEFAULT_MENU = [
+export const MENU_ITEMS = [
+  // ========================================================
+  // 1. TRÀ TRÁI CÂY TƯƠI (700ml)
+  // ========================================================
   {
-    id: 'ts-duong-den',
-    name: 'Trà Sữa Trân Châu Đường Đen',
-    category: 'tra-sua',
-    priceM: 25000,
-    bestSeller: true,
-    badge: 'Best Seller',
-    image: '/assets/brown-sugar-boba.jpg',
-    description: 'Sữa tươi béo mịn hòa quyện đường đen nấu thủ công thơm lừng cùng trân châu dẻo mềm.'
+    id: 'tra-xoai-chanh-day',
+    name: 'Trà Xoài Chanh Dây',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: true,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà trái cây tươi kết hợp xoài và chanh dây chua ngọt mát lạnh.'
   },
   {
-    id: 'ts-thai-xanh',
+    id: 'tra-mang-cau',
+    name: 'Trà Mãng Cầu',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: true,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà trái cây tươi vị mãng cầu thanh dịu, giải nhiệt cực đã.'
+  },
+  {
+    id: 'tra-khe',
+    name: 'Trà Khế',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà khế chua ngọt thanh mát, dễ uống.'
+  },
+  {
+    id: 'tra-thom',
+    name: 'Trà Thơm',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà trái cây tươi hương thơm dịu ngọt, sảng khoái.'
+  },
+  {
+    id: 'tra-dac-thom',
+    name: 'Trà Đác Thơm',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà thơm mát lạnh kết hợp hạt đác dẻo giòn.'
+  },
+  {
+    id: 'tra-dao',
+    name: 'Trà Đào',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 25000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà đào thanh mát, hương vị quen thuộc dễ uống mỗi ngày.'
+  },
+  {
+    id: 'tra-vai',
+    name: 'Trà Vải',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà vải ngọt thanh, thơm dịu.'
+  },
+  {
+    id: 'tra-dau',
+    name: 'Trà Dâu',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà dâu tươi chua ngọt hài hòa, mát lành.'
+  },
+  {
+    id: 'tra-luu',
+    name: 'Trà Lựu',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà lựu thanh mát, sắc đỏ bắt mắt.'
+  },
+  {
+    id: 'tra-vai-luu',
+    name: 'Trà Vải Lựu',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Kết hợp hài hòa giữa vị ngọt của vải và vị thanh của lựu.'
+  },
+  {
+    id: 'tra-quyt',
+    name: 'Trà Quýt',
+    category: 'tra-trai-cay',
+    categoryLabel: 'Trà trái cây tươi',
+    price: 25000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Trà quýt thơm dịu, tươi mát nhẹ nhàng.'
+  },
+
+  // ========================================================
+  // 2. TRÀ SỮA (700ml & 1 Lít)
+  // ========================================================
+  {
+    id: 'tra-sua-truyen-thong',
+    name: 'Trà Sữa Truyền Thống',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 20000,
+    price1L: 30000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Vị trà sữa truyền thống thơm béo vừa phải, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'tra-sua-truyen-thong-full',
+    name: 'Trà Sữa Truyền Thống Full Topping',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 27000,
+    price1L: 35000,
+    sizeNote: '700ml / 1 Lít',
+    featured: true,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Trà sữa truyền thống đầy ắp topping hấp dẫn, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'tra-sua-thai-xanh',
     name: 'Trà Sữa Thái Xanh',
     category: 'tra-sua',
-    priceM: 22000,
-    bestSeller: true,
-    badge: 'Được yêu thích',
+    categoryLabel: 'Trà sữa',
+    price: 22000,
+    price1L: 32000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
     image: '/assets/thai-green-tea.jpg',
-    description: 'Trà Thái xanh chuẩn vị đậm đà, thơm mùi thảo mộc nhẹ, uống mát lạnh cực đã.'
+    description: 'Trà sữa Thái xanh thơm mát đặc trưng, có cỡ 700ml và 1 Lít.'
   },
   {
-    id: 'tra-dao-cam-sa',
-    name: 'Trà Đào Cam Sả',
-    category: 'tra-trai-cay',
-    priceM: 25000,
-    bestSeller: true,
-    badge: 'Giải nhiệt',
-    image: '/assets/peach-orange-tea.jpg',
-    description: 'Hồng trà ủ mới mỗi ngày kết hợp đào miếng giòn ngọt, cam vàng tươi và sả đập dập.'
-  },
-  {
-    id: 'ts-truyen-thong',
-    name: 'Trà Sữa Truyền Thống Nhà Làm',
+    id: 'tra-sua-thai-xanh-full',
+    name: 'Trà Sữa Thái Xanh Full Topping',
     category: 'tra-sua',
-    priceM: 20000,
-    bestSeller: true,
-    badge: 'Giá sinh viên',
+    categoryLabel: 'Trà sữa',
+    price: 30000,
+    price1L: 37000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Trà sữa Thái xanh kèm đầy đủ topping, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'tra-sua-gao',
+    name: 'Trà Sữa Gạo',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 25000,
+    price1L: 32000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
     image: '/assets/brown-sugar-boba.jpg',
-    description: 'Hồng trà đậm vị pha cùng bột sữa béo vừa phải, không ngấy, chuẩn vị xe trà tuổi thơ.'
+    description: 'Trà sữa gạo thơm bùi dịu nhẹ, có cỡ 700ml và 1 Lít.'
   },
   {
-    id: 'ts-olong-nuong',
-    name: 'Trà Sữa Ô Long Nướng',
+    id: 'luc-tra-sua',
+    name: 'Lục Trà Sữa',
     category: 'tra-sua',
-    priceM: 26000,
-    bestSeller: false,
-    badge: 'Đậm vị trà',
+    categoryLabel: 'Trà sữa',
+    price: 22000,
+    price1L: 30000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Lục trà sữa thanh thơm, vị béo nhẹ, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'luc-tra-sua-full',
+    name: 'Lục Trà Sữa Full Topping',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 30000,
+    price1L: 37000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Lục trà sữa đầy đủ topping, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'sua-tuoi-tcdd',
+    name: 'Sữa Tươi Trân Châu Đường Đen',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 22000,
+    price1L: 32000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
     image: '/assets/brown-sugar-boba.jpg',
-    description: 'Trà Ô Long rang khói nhẹ thơm sâu, hậu vị thanh ngọt cực hợp với kem cheese mặn.'
+    description: 'Sữa tươi béo mịn hòa quyện trân châu đường đen thơm ngọt.'
   },
   {
-    id: 'ts-khoai-mon',
-    name: 'Trà Sữa Khoai Môn Nghiền',
+    id: 'tra-sua-tran-chau-kem-trung',
+    name: 'Trà Sữa Trân Châu Kem Trứng',
     category: 'tra-sua',
-    priceM: 27000,
-    bestSeller: false,
-    badge: 'Béo bùi',
+    categoryLabel: 'Trà sữa',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Trà sữa trân châu phủ lớp kem trứng béo thơm.'
+  },
+  {
+    id: 'luc-tra-sua-xoai',
+    name: 'Lục Trà Sữa Xoài',
+    category: 'tra-sua',
+    categoryLabel: 'Trà sữa',
+    price: 28000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
     image: '/assets/thai-green-tea.jpg',
-    description: 'Khoai môn tươi hấp nghiền mịn béo bùi kết hợp cùng nền trà sữa thơm dịu.'
+    description: 'Lục trà sữa thơm mát kết hợp hương xoài dịu ngọt.'
+  },
+
+  // ========================================================
+  // 3. MATCHA / LATTE (Chỉ có Size 700ml)
+  // ========================================================
+  {
+    id: 'matcha-latte',
+    name: 'Matcha Latte',
+    category: 'matcha',
+    categoryLabel: 'Matcha',
+    price: 25000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/nha-soc-matcha.jpg',
+    description: 'Matcha latte thơm dịu, hài hòa giữa vị trà xanh và sữa.'
   },
   {
-    id: 'tra-vai-hoa-hong',
-    name: 'Trà Vải Hoa Hồng',
-    category: 'tra-trai-cay',
-    priceM: 25000,
-    bestSeller: true,
-    badge: 'Thơm mát',
-    image: '/assets/peach-orange-tea.jpg',
-    description: 'Trà lài thanh nhẹ kết hợp 3 trái vải thiều giòn mọng và hương hoa hồng dịu dàng.'
+    id: 'matcha-latte-kem-muoi',
+    name: 'Matcha Latte Kem Muối',
+    category: 'matcha',
+    categoryLabel: 'Matcha',
+    price: 27000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: true,
+    image: '/assets/nha-soc-matcha.jpg',
+    description: 'Matcha latte mát lạnh kết hợp lớp kem muối béo mặn nhẹ.'
   },
   {
-    id: 'tra-chanh-gia-tay',
-    name: 'Trà Chanh Giã Tay',
-    category: 'tra-trai-cay',
-    priceM: 22000,
-    bestSeller: false,
-    badge: 'Hot Trend',
-    image: '/assets/thai-green-tea.jpg',
-    description: 'Chanh thơm Quảng Đông giã tay dậy tinh dầu vỏ chanh, lắc cùng trà lài mát lạnh.'
+    id: 'matcha-latte-dau',
+    name: 'Matcha Latte Dâu',
+    category: 'matcha',
+    categoryLabel: 'Matcha',
+    price: 30000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/nha-soc-matcha.jpg',
+    description: 'Matcha latte kết hợp vị dâu chua ngọt bắt vị.'
   },
   {
-    id: 'tra-dau-tam',
-    name: 'Trà Dâu Tằm Đà Lạt',
-    category: 'tra-trai-cay',
-    priceM: 26000,
-    bestSeller: false,
-    badge: 'Chua ngọt',
-    image: '/assets/peach-orange-tea.jpg',
-    description: 'Mứt dâu tằm rim nhà làm chua ngọt tự nhiên, sắc đỏ đẹp mắt, giải khát tức thì.'
+    id: 'matcha-latte-xoai',
+    name: 'Matcha Latte Xoài',
+    category: 'matcha',
+    categoryLabel: 'Matcha',
+    price: 30000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/nha-soc-matcha.jpg',
+    description: 'Matcha latte hòa quyện hương xoài ngọt thanh.'
   },
+  {
+    id: 'matcha-latte-viet-quat',
+    name: 'Matcha Latte Việt Quất',
+    category: 'matcha',
+    categoryLabel: 'Matcha',
+    price: 30000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/nha-soc-matcha.jpg',
+    description: 'Matcha latte kết hợp việt quất chua ngọt lạ miệng.'
+  },
+
+  // ========================================================
+  // 4. HỒNG TRÀ
+  // ========================================================
   {
     id: 'hong-tra-tac',
-    name: 'Hồng Trà Tắc Mật Ong',
-    category: 'tra-trai-cay',
-    priceM: 18000,
-    bestSeller: false,
-    badge: 'Tiết kiệm',
+    name: 'Hồng Trà Tắc',
+    category: 'hong-tra',
+    categoryLabel: 'Hồng trà',
+    price: 20000,
+    price1L: 25000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
     image: '/assets/peach-orange-tea.jpg',
-    description: 'Ly khổng lồ mát rượi từ hồng trà đậm, tắc tươi vắt liền tay và mật ong nguyên chất.'
-  }
+    description: 'Hồng trà tắc giải khát mát lạnh, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'hong-tra-tran-chau',
+    name: 'Hồng Trà Trân Châu',
+    category: 'hong-tra',
+    categoryLabel: 'Hồng trà',
+    price: 17000,
+    price1L: 25000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Hồng trà đậm vị kèm trân châu mềm dẻo, có cỡ 700ml và 1 Lít.'
+  },
+  {
+    id: 'hong-tra-5-topping',
+    name: 'Hồng Trà 5 Loại Topping',
+    category: 'hong-tra',
+    categoryLabel: 'Hồng trà',
+    price: 25000,
+    price1L: 30000,
+    sizeNote: '700ml / 1 Lít',
+    featured: false,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Hồng trà mát lạnh kết hợp 5 loại topping đa dạng.'
+  },
+  {
+    id: 'hong-tra-tc-kem-cheese',
+    name: 'Hồng Trà Trân Châu Kem Cheese',
+    category: 'hong-tra',
+    categoryLabel: 'Hồng trà',
+    price: 27000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/brown-sugar-boba.jpg',
+    description: 'Hồng trà trân châu thêm lớp kem cheese béo mịn.'
+  },
+  {
+    id: 'hong-tra-cu-nang',
+    name: 'Hồng Trà Củ Năng',
+    category: 'hong-tra',
+    categoryLabel: 'Hồng trà',
+    price: 20000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Hồng trà thanh mát kèm củ năng giòn sần sật.'
+  },
+
+  // ========================================================
+  // 5. SODA (Chỉ có Size 700ml)
+  // ========================================================
+  {
+    id: 'soda-dau',
+    name: 'Soda Dâu',
+    category: 'soda',
+    categoryLabel: 'Soda',
+    price: 20000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Soda có ga sảng khoái hòa quyện vị dâu tươi mát.'
+  },
+  {
+    id: 'soda-viet-quat',
+    name: 'Soda Việt Quất',
+    category: 'soda',
+    categoryLabel: 'Soda',
+    price: 20000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Soda việt quất mát lạnh, vị chua ngọt dịu nhẹ.'
+  },
+  {
+    id: 'soda-xoai',
+    name: 'Soda Xoài',
+    category: 'soda',
+    categoryLabel: 'Soda',
+    price: 20000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Soda xoài sảng khoái, thơm ngọt dễ uống.'
+  },
+  {
+    id: 'soda-dao',
+    name: 'Soda Đào',
+    category: 'soda',
+    categoryLabel: 'Soda',
+    price: 20000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Soda đào có ga nhẹ, thơm hương đào mát lành.'
+  },
+  {
+    id: 'soda-vai',
+    name: 'Soda Vải',
+    category: 'soda',
+    categoryLabel: 'Soda',
+    price: 20000,
+    price1L: null,
+    sizeNote: 'Chỉ có Size 700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Soda vải thanh mát, giải khát tức thì.'
+  },
+
+  // ========================================================
+  // 6. SỮA CHUA (700ml)
+  // ========================================================
+  {
+    id: 'sua-chua-dau',
+    name: 'Sữa Chua Dâu',
+    category: 'sua-chua',
+    categoryLabel: 'Sữa chua',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Sữa chua mịn mát kết hợp vị dâu chua ngọt.'
+  },
+  {
+    id: 'sua-chua-viet-quat',
+    name: 'Sữa Chua Việt Quất',
+    category: 'sua-chua',
+    categoryLabel: 'Sữa chua',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Sữa chua thanh mát hòa quyện việt quất dịu nhẹ.'
+  },
+  {
+    id: 'sua-chua-xoai',
+    name: 'Sữa Chua Xoài',
+    category: 'sua-chua',
+    categoryLabel: 'Sữa chua',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/thai-green-tea.jpg',
+    description: 'Sữa chua xoài thơm ngọt, mịn mát.'
+  },
+  {
+    id: 'sua-chua-chanh-day-hat-dac',
+    name: 'Sữa Chua Chanh Dây Hạt Đác',
+    category: 'sua-chua',
+    categoryLabel: 'Sữa chua',
+    price: 30000,
+    price1L: null,
+    sizeNote: '700ml',
+    featured: false,
+    image: '/assets/peach-orange-tea.jpg',
+    description: 'Sữa chua chanh dây chua thanh kết hợp hạt đác giòn dẻo.'
+  },
+
+  // ========================================================
+  // 7. TOPPING (15 loại chính thức)
+  // ========================================================
+  ...TOPPING_OPTIONS.map((t) => ({
+    id: t.id,
+    name: t.name,
+    category: 'topping',
+    categoryLabel: 'Topping',
+    price: t.price,
+    price1L: null,
+    sizeNote: t.unit ? `Phần ${t.unit.replace('/ ', '')}` : '1 phần',
+    isToppingOnly: true,
+    featured: false,
+    image: t.id.includes('kem') || t.id.includes('khuc-bach')
+      ? '/assets/nha-soc-matcha.jpg'
+      : t.id.includes('trai-cay') || t.id.includes('cu-nang')
+        ? '/assets/peach-orange-tea.jpg'
+        : '/assets/brown-sugar-boba.jpg',
+    description: `Topping chọn thêm cho đồ uống tại Nhà Sóc${t.unit ? ` (${t.unit.replace('/ ', '')})` : ''}.`
+  }))
 ];
 
-export const DEFAULT_REVIEWS = [
-  {
-    id: 'rev-1',
-    author: 'Minh Anh',
-    rating: 5,
-    comment: 'Trà sữa trân châu đường đen cực thơm, trân châu mềm dẻo mà giá rất sinh viên!',
-    createdAt: 'Hôm qua'
-  },
-  {
-    id: 'rev-2',
-    author: 'Quốc Bảo',
-    rating: 5,
-    comment: 'Trà đào cam sả uống buổi trưa nắng quá đã, đào miếng giòn ngọt, phục vụ siêu nhanh.',
-    createdAt: '2 ngày trước'
-  },
-  {
-    id: 'rev-3',
-    author: 'Thảo Vy',
-    rating: 5,
-    comment: 'Thích nhất trà sữa ô long nướng thêm kem cheese, đậm trà không bị quá ngọt.',
-    createdAt: '3 ngày trước'
+export function formatPrice(price) {
+  if (typeof price === 'number' && !Number.isNaN(price)) {
+    return `${price.toLocaleString('vi-VN')}đ`;
   }
-];
+  return 'Liên hệ';
+}
+
+export function formatCardPrice(item) {
+  if (item.price1L) {
+    return `${formatPrice(item.price)} – ${formatPrice(item.price1L)}`;
+  }
+  if (item.isToppingOnly && item.sizeNote && item.sizeNote.includes('viên')) {
+    return `${formatPrice(item.price)} (${item.sizeNote.replace('Phần ', '')})`;
+  }
+  return formatPrice(item.price);
+}
